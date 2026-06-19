@@ -1,0 +1,402 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-vietnam: 'Be Vietnam Pro', system-ui, sans-serif;
+  --font-playfair: var(--font-vietnam);
+  --font-lora: var(--font-vietnam);
+
+  /* Historical color palette — parchment/burgundy/gold */
+  --red-deep: #7F1D1D;
+  --red-main: #B91C1C;
+  --red-light: #DC2626;
+  --gold-deep: #78350F;
+  --gold-main: #B45309;
+  --gold-bright: #D97706;
+  --gold-light: #F59E0B;
+
+  /* Parchment / cream tones */
+  --bg-page: #FBF4E2;        /* main page background — aged paper */
+  --bg-page-2: #F5E6C8;      /* slightly deeper parchment */
+  --bg-card: #FFFAEC;        /* card surface — ivory */
+  --bg-card-2: #FFF4D6;      /* card hover surface */
+  --border-warm: #D9B97A;    /* warm border / divider */
+  --border-soft: #E8D4A0;    /* softer border */
+
+  /* Text */
+  --ink-strong: #3C1810;     /* main reading color — dark sepia */
+  --ink-body: #5B2A18;       /* body text */
+  --ink-muted: #8A5A2B;      /* secondary text */
+  --ink-soft: #B8895C;       /* tertiary / hint */
+  --cream: #FFFAEC;          /* light text on dark surfaces */
+
+  --brown-dark: #1C0A00;
+  --brown-main: #3C1810;
+  --brown-mid: #78350F;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-page);
+  background-image:
+    radial-gradient(circle at 20% 10%, rgba(217, 119, 6, 0.07) 0%, transparent 50%),
+    radial-gradient(circle at 80% 90%, rgba(185, 28, 28, 0.06) 0%, transparent 55%);
+  color: var(--ink-strong);
+  font-family: var(--font-vietnam);
+  min-height: 100vh;
+}
+
+/* Decorative divider */
+.hist-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--gold-bright);
+}
+.hist-divider::before,
+.hist-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, #D97706, transparent);
+}
+
+/* Parchment texture card */
+.parchment-card {
+  background: linear-gradient(135deg, #FFFAEC 0%, #FBF1D4 50%, #F5E6C8 100%);
+  color: var(--ink-strong);
+  border: 1px solid rgba(180, 83, 9, 0.25);
+  box-shadow: 0 4px 20px rgba(120, 53, 15, 0.10), 0 1px 3px rgba(120, 53, 15, 0.06);
+  position: relative;
+  overflow: hidden;
+}
+.parchment-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+/* Light surface card (renamed conceptually from "dark-card" but kept for compatibility) */
+.dark-card {
+  background: linear-gradient(135deg, #FFFAEC 0%, #FBF1D4 100%);
+  border: 1px solid rgba(180, 83, 9, 0.22);
+  color: var(--ink-strong);
+  box-shadow: 0 2px 12px rgba(120, 53, 15, 0.08), 0 1px 2px rgba(120, 53, 15, 0.04);
+}
+
+/* Red accent card (kept for emphasis blocks) */
+.red-card {
+  background: linear-gradient(135deg, #B91C1C 0%, #991B1B 100%);
+  border: 1px solid rgba(252, 211, 77, 0.5);
+  color: var(--cream);
+  box-shadow: 0 4px 16px rgba(185, 28, 28, 0.25);
+}
+
+/* Gold accent card */
+.gold-card {
+  background: linear-gradient(135deg, #D97706 0%, #B45309 100%);
+  border: 1px solid rgba(252, 211, 77, 0.5);
+  color: var(--cream);
+  box-shadow: 0 4px 16px rgba(180, 83, 9, 0.25);
+}
+
+/* Playfair heading */
+.heading-hist {
+  font-family: var(--font-playfair);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* Lora body text */
+.body-hist {
+  font-family: var(--font-lora);
+  line-height: 1.8;
+}
+
+/* Decorative star */
+.star-deco {
+  color: var(--gold-bright);
+  font-size: 0.875rem;
+}
+
+/* Timeline line */
+.timeline-line {
+  position: absolute;
+  left: 1.25rem;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, transparent, #D97706 10%, #D97706 90%, transparent);
+}
+
+/* XP bar — neutral, works on both light parchment and dark red hero */
+.xp-bar-track {
+  background: rgba(120, 53, 15, 0.18);
+  border-radius: 9999px;
+  overflow: hidden;
+  box-shadow: inset 0 1px 2px rgba(60, 24, 16, 0.08);
+}
+.xp-bar-track.on-dark {
+  background: rgba(255, 250, 236, 0.18);
+}
+.xp-bar-fill {
+  background: linear-gradient(to right, #B45309, #D97706, #F59E0B);
+  border-radius: 9999px;
+  transition: width 0.8s ease-in-out;
+  box-shadow: 0 0 6px rgba(217, 119, 6, 0.45);
+}
+
+/* Badge glow */
+.badge-glow {
+  box-shadow: 0 0 12px rgba(217, 119, 6, 0.45), 0 0 24px rgba(217, 119, 6, 0.18);
+}
+
+/* Scrollbar — lighter */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-page-2);
+}
+::-webkit-scrollbar-thumb {
+  background: #C99357;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #B45309;
+}
+
+/* Chat bubble */
+.chat-user {
+  background: linear-gradient(135deg, #B91C1C, #991B1B);
+  color: white;
+  border-radius: 1rem 1rem 0.25rem 1rem;
+}
+.chat-bot {
+  background: linear-gradient(135deg, #FFFAEC, #F5E6C8);
+  color: var(--ink-strong);
+  border-radius: 1rem 1rem 1rem 0.25rem;
+  border: 1px solid rgba(180, 83, 9, 0.2);
+}
+
+/* Prose content styling */
+.prose-hist h2 {
+  font-family: var(--font-playfair);
+  color: #B91C1C;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid rgba(180, 83, 9, 0.3);
+}
+.prose-hist h3 {
+  font-family: var(--font-playfair);
+  color: #B45309;
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+.prose-hist p {
+  font-family: var(--font-lora);
+  line-height: 1.8;
+  margin-bottom: 1rem;
+  color: var(--ink-body);
+}
+.prose-hist strong {
+  color: #7F1D1D;
+  font-weight: 700;
+}
+
+/* Animate in */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-in {
+  animation: fadeInUp 0.5s ease-out forwards;
+}
+
+/* Period badge */
+.period-badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.6rem;
+  border-radius: 9999px;
+}
+
+/* Btn variants */
+.btn-red {
+  background: linear-gradient(135deg, #B91C1C, #991B1B);
+  color: white;
+  padding: 0.6rem 1.5rem;
+  border-radius: 0.375rem;
+  font-weight: 600;
+  font-family: var(--font-vietnam);
+  transition: all 0.2s;
+  border: 1px solid rgba(252, 211, 77, 0.35);
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(185, 28, 28, 0.18);
+}
+.btn-red:hover {
+  background: linear-gradient(135deg, #991B1B, #7F1D1D);
+  box-shadow: 0 6px 18px rgba(185, 28, 28, 0.4);
+  transform: translateY(-1px);
+}
+.btn-gold {
+  background: linear-gradient(135deg, #D97706, #B45309);
+  color: white;
+  padding: 0.6rem 1.5rem;
+  border-radius: 0.375rem;
+  font-weight: 600;
+  font-family: var(--font-vietnam);
+  transition: all 0.2s;
+  cursor: pointer;
+  border: 1px solid rgba(252, 211, 77, 0.35);
+  box-shadow: 0 2px 8px rgba(217, 119, 6, 0.2);
+}
+.btn-gold:hover {
+  background: linear-gradient(135deg, #B45309, #92400E);
+  box-shadow: 0 6px 18px rgba(217, 119, 6, 0.4);
+  transform: translateY(-1px);
+}
+.btn-outline {
+  background: rgba(255, 250, 236, 0.6);
+  color: var(--red-deep);
+  padding: 0.6rem 1.5rem;
+  border-radius: 0.375rem;
+  font-weight: 600;
+  font-family: var(--font-vietnam);
+  transition: all 0.2s;
+  border: 1px solid rgba(127, 29, 29, 0.4);
+  cursor: pointer;
+}
+.btn-outline:hover {
+  background: rgba(255, 250, 236, 0.9);
+  border-color: #7F1D1D;
+  box-shadow: 0 2px 8px rgba(127, 29, 29, 0.15);
+}
+
+/* Variant for buttons inside dark hero — semi-transparent on dark bg */
+.btn-outline-dark {
+  background: transparent;
+  color: #FEF3C7;
+  padding: 0.6rem 1.5rem;
+  border-radius: 0.375rem;
+  font-weight: 600;
+  font-family: var(--font-vietnam);
+  transition: all 0.2s;
+  border: 1px solid rgba(252, 211, 77, 0.45);
+  cursor: pointer;
+}
+.btn-outline-dark:hover {
+  background: rgba(252, 211, 77, 0.12);
+  border-color: #FCD34D;
+}
+
+/* Red ceremonial banner — used on top of inner pages */
+.hist-banner {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #B91C1C 0%, #9B2C2C 45%, #7F1D1D 100%);
+  border-bottom: 3px solid #D97706;
+  color: #FEF3C7;
+}
+.hist-banner-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.08;
+  background-image:
+    repeating-linear-gradient(0deg, #FCD34D 0, #FCD34D 1px, transparent 0, transparent 50px),
+    repeating-linear-gradient(90deg, #FCD34D 0, #FCD34D 1px, transparent 0, transparent 50px);
+}
+
+/* Form inputs on light parchment background */
+.input-hist {
+  width: 100%;
+  padding: 0.625rem 1rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--ink-strong);
+  background: #FFFDF6;
+  border: 1px solid rgba(180, 83, 9, 0.3);
+  outline: none;
+  transition: all 0.2s;
+  font-family: var(--font-vietnam);
+}
+.input-hist::placeholder {
+  color: #B8895C;
+}
+.input-hist:focus {
+  border-color: #B45309;
+  box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.18);
+  background: #FFFFFF;
+}
+.input-hist.with-left-icon,
+.input-hist-dark.with-left-icon {
+  padding-left: 2.5rem;
+}
+.input-hist.with-right-icon,
+.input-hist-dark.with-right-icon {
+  padding-right: 2.5rem;
+}
+
+/* Form inputs sitting on the red banner (or any dark surface) */
+.input-hist-dark {
+  width: 100%;
+  padding: 0.625rem 1rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  color: #FFFAEC;
+  background: rgba(255, 250, 236, 0.12);
+  border: 1px solid rgba(252, 211, 77, 0.35);
+  outline: none;
+  transition: all 0.2s;
+  font-family: var(--font-vietnam);
+  backdrop-filter: blur(4px);
+}
+.input-hist-dark::placeholder {
+  color: rgba(254, 243, 199, 0.55);
+}
+.input-hist-dark:focus {
+  border-color: #FCD34D;
+  box-shadow: 0 0 0 3px rgba(252, 211, 77, 0.22);
+  background: rgba(255, 250, 236, 0.2);
+}
+
+/* Alert variants */
+.alert-error {
+  background: #FEE2E2;
+  border: 1px solid #FCA5A5;
+  color: #991B1B;
+}
+.alert-success {
+  background: #DCFCE7;
+  border: 1px solid #86EFAC;
+  color: #166534;
+}
+.alert-info {
+  background: #FEF3C7;
+  border: 1px solid #FCD34D;
+  color: #92400E;
+}
